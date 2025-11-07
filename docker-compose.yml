@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: expenses-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URI=mongodb://kiresulttask:JMEFaaPrNF8iTBsxGL8kU@164.30.11.145:8635/recruiting?authSource=recruiting
+      - DATABASE_NAME=recruiting
+      - SPEND_COLLECTION=spend
+      - VENDOR_COLLECTION=vendor
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: expenses-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
